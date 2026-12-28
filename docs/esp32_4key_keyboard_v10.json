@@ -1,0 +1,250 @@
+{
+  "project": {
+    "name": "ESP32 4-Key BLE Macro Pad",
+    "version": "10.0",
+    "ble_device_name": "ESP32_4Key_Pad",
+    "manufacturer": "DIY",
+    "description": "DOIT ESP32 DevKit V1(30-pin, 핀 상향 장착) 기반 4키 블루투스(NimBLE) 매크로 키패드 최종판(v10). 기울어짐 방지 포켓 공차(52.8×29.2 mm), BOOT/EN 접근 구멍 100% 개방, 상향 핀 30개 완전 노출, 선단 브리지로 강성을 높인 2×M3 클램프 프레임, 상판 배선 여유 10.9 mm를 적용함.",
+    "power_mode": "USB cable-powered"
+  },
+  "hardware": {
+    "board": "DOIT ESP32 DevKit V1 (30-pin, mounted pins-UP for direct wire access)",
+    "reference_pcb_dimensions_mm": {
+      "length": "51.4 - 52.0",
+      "width": "27.9 - 28.5",
+      "thickness": 1.6,
+      "pin_row_pitch": 25.4,
+      "header_pin_orientation": "UP (toward MX switch top plate)",
+      "header_pin_height_above_pcb_mm": 8.5,
+      "under_board_wroom_shield_mm": 3.2,
+      "first_pin_from_usb_end_mm": 6.7,
+      "last_pin_from_antenna_end_mm": 10.3
+    },
+    "switches": {
+      "type": "Cherry MX compatible mechanical switch",
+      "count": 4,
+      "plate_thickness_mm": 1.5,
+      "wiring": "Active-LOW with internal INPUT_PULLUP (switch connected between GPIO and GND)"
+    },
+    "fasteners": [
+      {
+        "location": "Top plate to bottom case corners",
+        "spec": "M3",
+        "count": 4,
+        "boss_centers_mm": [
+          [
+            -34.0,
+            -18.5
+          ],
+          [
+            -34.0,
+            18.5
+          ],
+          [
+            34.0,
+            -18.5
+          ],
+          [
+            34.0,
+            18.5
+          ]
+        ],
+        "pilot_hole_diameter_mm": 2.7
+      },
+      {
+        "location": "U-fork clamp bracket to rear pin-free bosses",
+        "spec": "M3 x 5mm or M3 x 6mm",
+        "count": 2,
+        "boss_centers_mm": [
+          [
+            9.5,
+            -18.5
+          ],
+          [
+            9.5,
+            18.5
+          ]
+        ],
+        "pilot_hole_diameter_mm": 2.7,
+        "bracket_clearance_hole_mm": 3.4
+      }
+    ],
+    "pinout": [
+      {
+        "index": 0,
+        "gpio": 13,
+        "key_constant": "KEY_DELETE",
+        "label": "Delete",
+        "note": null
+      },
+      {
+        "index": 1,
+        "gpio": 12,
+        "key_constant": "' '",
+        "label": "Space",
+        "note": "부팅 시 누르지 말 것 (ESP32 MTDI strapping pin)"
+      },
+      {
+        "index": 2,
+        "gpio": 14,
+        "key_constant": "KEY_RIGHT_ARROW",
+        "label": "Right Arrow",
+        "note": null
+      },
+      {
+        "index": 3,
+        "gpio": 27,
+        "key_constant": "KEY_LEFT_ARROW",
+        "label": "Left Arrow",
+        "note": null
+      }
+    ]
+  },
+  "enclosure": {
+    "outer_dimensions_mm": {
+      "length_x": 79.0,
+      "width_y": 50.0,
+      "bottom_height_z": 27.5,
+      "top_plate_height_z": 4.0
+    },
+    "wall_thickness_mm": 2.5,
+    "floor_thickness_mm": 2.5,
+    "corner_radius_mm": 3.5,
+    "top_plate_compatible_with_v4": true,
+    "changes_for_pins_up_v7": {
+      "under_board_clearance_mm": 4.0,
+      "under_board_note": "뒤집어 장착된 WROOM-32 금속 실드(3.2mm)·USB·하단 납땜부 수용 (z=2.5~6.5 mm)",
+      "esp32_pocket_mm": {
+        "length_x": 52.8,
+        "width_y": 29.2
+      },
+      "usb_cutout_mm": {
+        "width_y": 11.2,
+        "height_z": 6.0,
+        "corner_radius_mm": 2.0,
+        "z_range_mm": [
+          6.5,
+          12.5
+        ]
+      },
+      "pin_clearance_above_pcb": "상향 핀 30개(높이 8.5 mm, z=8.1~16.6 mm) 상부를 완전 개방하고 상판 하단(z=27.5 mm)까지 10.9 mm 배선 여유 확보",
+      "clamp_mechanism": "후면 무핀 구간(X=+9.5, Y=±18.5) 2점 M3 체결 U-포크 브라킷. 전방으로 뻗는 트윈 암(Y=±9.4~10.6 mm)이 양쪽 핀 줄 안쪽으로 들어가 보드 전체 길이를 균일하게 수평 가압",
+      "pcb_seating_and_clamp_z_mm": {
+        "floor_top_z": 2.5,
+        "pcb_shelf_z": 6.5,
+        "pcb_top_z": 8.1,
+        "guide_wall_and_boss_top_z": 9.5,
+        "clamp_pad_bottom_z": 8.1,
+        "clamp_plate_top_z": 11.9,
+        "upward_pin_tip_z": 16.6,
+        "top_plate_bottom_z": 27.5,
+        "clearance_above_pin_tips_mm": 10.9
+      },
+      "boot_en_access_holes": {
+        "centers_mm": [
+          [
+            -33.0,
+            7.9
+          ],
+          [
+            -33.0,
+            -7.9
+          ]
+        ],
+        "diameter_mm": 5.0,
+        "shelf_clearance_note": "전면 코너 받침대를 Y=±11.2~16.8 mm 바깥쪽으로 이동하고 R3.1 mm 여유 컷아웃을 적용해 구멍 개방 100% 확보"
+      }
+    },
+    "stl_files": [
+      {
+        "filename": "esp32_4key_bottom_v10.stl",
+        "role": "하단 케이스 최종본 (v10, USB-C 라운딩)",
+        "size_mm": [
+          79.0,
+          50.0,
+          27.5
+        ],
+        "triangles": 15908,
+        "volume_cm3": 30.97,
+        "watertight": true,
+        "print_notes": "바닥면(Z=0) 평평하게 출력, 서포트 불필요"
+      },
+      {
+        "filename": "esp32_clamp_frame_v10.stl",
+        "role": "고정 프레임 최종본 (v10, 핀/듀폰 여유 0.83 mm)",
+        "size_mm": [
+          38.5,
+          43.0,
+          3.8
+        ],
+        "triangles": 608,
+        "volume_cm3": 1.09,
+        "watertight": true,
+        "print_notes": "평면(Z=0) 아래, 가압 패드가 위로 향하도록 출력, 서포트 불필요. 장착 시 뒤집어 후면 보스(+9.5, ±18.5)에 M3×5~6 mm 나사 2개 체결"
+      },
+      {
+        "filename": "esp32_4key_top_v4.stl",
+        "role": "상판 MX 스위치 플레이트 (기존 v4 그대로 호환, 재출력 불필요)",
+        "size_mm": [
+          79.0,
+          50.0,
+          4.0
+        ],
+        "triangles": 1676,
+        "volume_cm3": 5.42,
+        "watertight": true,
+        "print_notes": "1.5 mm MX 스위치 장착부, 4개 코너 M3 홀 동일"
+      }
+    ],
+    "recommended_print_settings": {
+      "material": "PLA or PETG",
+      "layer_height_mm": 0.2,
+      "walls_perimeters": 3,
+      "infill_percent": "20 - 30",
+      "supports": false
+    },
+    "changes_v8_to_v9": {
+      "bottom_height_mm": {
+        "v8": 25.0,
+        "v9": 27.5,
+        "delta": "+2.5 mm (상향 핀 끝 ~ 상판 배선 여유 8.4 → 10.9 mm)"
+      },
+      "clamp_frame_wall_clearance_mm": {
+        "v7": 0.5,
+        "v9": 1.0,
+        "note": "후면 바 폭 ±22.0 → ±21.5 mm로 축소해 FDM 코끼리발 간섭 예방"
+      },
+      "clamp_frame_rigidity": "전방 트윈 암 선단에 2.0 mm 타이바(X=-26.0..-24.0, Y=-11.2..+11.2)를 추가해 캔틸레버 휨 방지"
+    },
+    "changes_v9_to_v10": {
+      "usb_c_cutout": "직사각형(11.0×6.0) → 라운드 필 형태(11.2×6.0 mm, R2.0 mm 코너 라운딩)",
+      "clamp_arm_pin_clearance": "클램프 암 외곽 Y=±11.2 → ±10.6 mm로 0.6 mm 안쪽 이동 (핀헤더/듀폰 하우징 ±11.43 mm까지 0.83 mm 여유 확보)",
+      "rear_clamp_boss_position": "X=+9.0 → +9.5 mm로 0.5 mm 후방 이동 (후면 바 X=+6.5~+12.5 mm, 클론 보드 핀과 간섭 여유 추가)"
+    }
+  },
+  "firmware": {
+    "framework": "Arduino (ESP32)",
+    "libraries": [
+      {
+        "name": "ESP32-BLE-Keyboard",
+        "header": "BleKeyboard.h",
+        "define": "USE_NIMBLE"
+      },
+      {
+        "name": "NimBLE-Arduino",
+        "header": "NimBLEDevice.h"
+      }
+    ],
+    "settings": {
+      "serial_baud": 115200,
+      "battery_level_reported": 100,
+      "tx_power_level": "ESP_PWR_LVL_P9",
+      "ble_key_delay_ms": 6,
+      "debounce_ms": 12,
+      "reconnect_grace_ms": 150,
+      "idle_loop_delay_ms": 25,
+      "active_loop_delay_ms": 2
+    },
+    "source_path": "firmware/esp32_4key_ble_keyboard.ino"
+  }
+}
