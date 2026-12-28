@@ -3,7 +3,6 @@
 DOIT ESP32 DevKit V1(30-pin)과 Cherry MX 스위치 4개로 만든 USB 전원 블루투스(NimBLE) 매크로 키패드입니다.
 ESP32를 **핀 상향(Pins-UP)** 으로 눕혀 배선하기 쉽게 설계했고, 케이스는 서포트 없이 출력할 수 있습니다.
 
-최신 케이스·펌웨어 파일은 [v10 릴리스](https://github.com/noobcoderbkr/esp32-4key-ble-macropad/releases/latest)에서 바로 내려받을 수 있습니다.
 
 ## 준비물
 
