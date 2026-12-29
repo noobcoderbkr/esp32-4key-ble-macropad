@@ -44,3 +44,7 @@ Arduino에서 `DOIT ESP32 DEVKIT V1` 잡고 `ESP32-BLE-Keyboard`, `NimBLE-Arduin
 - v14: USB-C 구멍 계단 현상 없애고 연속 곡면(16세그먼트 R2.0)으로 변경, 후면 보스 높이를 가이드 벽(9.0mm)과 맞춤
 
 치수 기록 원본은 [`docs/esp32_4key_keyboard_v14.json`](docs/esp32_4key_keyboard_v14.json)에 있습니다.
+
+## 라이선스
+
+이 저장소의 모든 STL 파일과 소스코드는 **판매(상업적 이용), 수정, 재배포가 금지**됩니다. 자세한 조건은 [`LICENSE`](LICENSE)를 확인해 주세요.
