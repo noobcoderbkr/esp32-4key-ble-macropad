@@ -110,12 +110,16 @@ void clearStage(uint8_t status){
     memset(state.staged,0,sizeof state.staged);
 }
 class ServerEvents final : public NimBLEServerCallbacks {
-    void onConnect(NimBLEServer*) override {session++; linked=true;}
+    void onConnect(NimBLEServer*) override {
+        session++; linked=true;
+        Serial.printf("BLE connected (mode=%s, session=%lu)\n", configuring?"SETUP":"HID", (unsigned long)session);
+    }
     void onDisconnect(NimBLEServer*) override {
         linked=false;
         portENTER_CRITICAL(&lock);
         if(state.status==Pending) clearStage(Ready);
         portEXIT_CRITICAL(&lock);
+        Serial.println("BLE disconnected -> advertising resumed");
     }
 };
 // Only the separate setup identity advertises this characteristic. The browser
@@ -184,6 +188,7 @@ void configure(uint32_t now,uint8_t pressed){
         portEXIT_CRITICAL(&lock);
         if(ok) savedAt=now;
     }else if((done && now-savedAt>=4500) || (!waiting && !done && now-modeStarted>modeMs)){
+        Serial.println(done?"Save complete -> restarting into HID mode":"Setup mode timeout -> restarting");
         ESP.restart();
     }
 }
@@ -202,9 +207,26 @@ uint8_t descriptor[]={
 void begin(){
     Serial.begin(115200);
     for(int pin:pins) pinMode(pin,INPUT_PULLUP);
-    delay(35);
-    configuring=readPins()==9;
-    for(int i=0;i<60 && configuring;i++){delay(10); configuring=readPins()==9;}
+    delay(40);
+    const uint8_t initPins=readPins();
+    Serial.printf("FOUR boot: pins=0x%X (K1=%d K2=%d K3=%d K4=%d)\n",
+        initPins, !!(initPins&1), !!(initPins&2), !!(initPins&4), !!(initPins&8));
+    // Require holding keys 1 & 4 (bitmask 9) for ~450 ms while tolerating brief switch bounce (<=60 ms).
+    if(initPins==9){
+        uint32_t startHold=millis(), lastMatch=startHold;
+        while(millis()-startHold<450){
+            uint8_t p=readPins();
+            if(p==9){
+                lastMatch=millis();
+            }else if(millis()-lastMatch>60){
+                Serial.printf("Setup hold aborted (bounce/release >60ms, pins=0x%X)\n", p);
+                break;
+            }
+            delay(10);
+        }
+        configuring=(millis()-lastMatch<=60);
+    }
+    Serial.printf("FOUR mode selected: %s\n", configuring?"SETUP (FOUR Setup)":"HID (ESP32_4Key_Pad)");
     // Ignore boot keys until all buttons are released.
     while(readPins()) delay(10);
     storage=prefs.begin("four",false);
@@ -218,6 +240,8 @@ void begin(){
         if(esp_efuse_mac_get_default(mac)!=ESP_OK) ESP.restart();
         mac[0]=(mac[0]|2)&0xfe; mac[3]^=0x40;
         if(esp_base_mac_addr_set(mac)!=ESP_OK) ESP.restart();
+        Serial.printf("FOUR Setup MAC base: %02X:%02X:%02X:%02X:%02X:%02X\n",
+            mac[0],mac[1],mac[2],mac[3],mac[4],mac[5]);
     }
     NimBLEDevice::init(configuring?"FOUR Setup":"ESP32_4Key_Pad");
     NimBLEDevice::setPower(ESP_PWR_LVL_P9);
@@ -233,8 +257,11 @@ void begin(){
         NimBLEAdvertisementData data,scanData;
         data.setFlags(0x06); data.setCompleteServices(NimBLEUUID(serviceId));
         scanData.setName("FOUR Setup");
-        adv->setAdvertisementData(data); adv->setScanResponseData(scanData);
-        Serial.println("FOUR Setup: confirm with four physical presses");
+        adv->setAdvertisementData(data);
+        adv->setScanResponseData(scanData);
+        adv->setScanResponse(true);
+        Serial.printf("FOUR Setup advertising: service=%s\n", serviceId);
+        Serial.println("Tip: Do NOT pair FOUR Setup in OS Bluetooth settings. Connect from Chrome/Edge web page.");
     }else{
         NimBLEDevice::setSecurityAuth(true,false,true);
         auto *hid=new NimBLEHIDDevice(server);
