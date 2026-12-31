@@ -1,0 +1,1223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FOUR · 키 설정</title>
+<meta name="theme-color" id="themeColor" content="#f5f5f7">
+<script>
+try{const t=localStorage.getItem('four-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f5f7;
+  --surface:#ffffff;
+  --surface-elevated:rgba(255,255,255,.88);
+  --surface-subtle:#f5f5f7;
+  --glass:rgba(245,245,247,.72);
+  --fill:rgba(118,118,128,.12);
+  --fill-hover:rgba(118,118,128,.18);
+  --fill-strong:rgba(118,118,128,.24);
+  --label:#1d1d1f;
+  --label-secondary:#6e6e73;
+  --label-tertiary:#86868b;
+  --sep:rgba(0,0,0,.08);
+  --sep-strong:rgba(0,0,0,.14);
+  --accent:#0071e3;
+  --accent-hover:#0077ed;
+  --accent-soft:rgba(0,113,227,.10);
+  --accent-ring:rgba(0,113,227,.26);
+  --accent-text:#0066cc;
+  --green:#248a3d;
+  --green-dot:#34c759;
+  --green-soft:rgba(52,199,89,.13);
+  --red:#c9342b;
+  --red-soft:rgba(255,59,48,.10);
+  --stage-bg:radial-gradient(110% 90% at 50% 0%,#fbfbfd 0%,#ececef 100%);
+  --pad-shell:linear-gradient(180deg,#3a3c42 0%,#1f2024 100%);
+  --pad-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.45),0 6px 0 #141518,0 24px 38px -14px rgba(0,0,0,.32),0 6px 14px -4px rgba(0,0,0,.18);
+  --key-top:linear-gradient(180deg,#ffffff 0%,#f2f2f5 100%);
+  --key-lip:#c8c8cf;
+  --key-ink:#1d1d1f;
+  --key-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),0 4px 0 var(--key-lip),0 8px 14px rgba(0,0,0,.28);
+  --key-shadow-pressed:inset 0 1.5px 1px rgba(255,255,255,.95),0 1px 0 var(--key-lip),0 3px 6px rgba(0,0,0,.24);
+  --key-active-bg:linear-gradient(180deg,#eaf3ff 0%,#d2e6ff 100%);
+  --key-active-lip:#74a9eb;
+  --key-active-ink:#0055b3;
+  --key-active-ring:#3d91ff;
+  --card-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -12px rgba(0,0,0,.08);
+  --splash-bg:#f5f5f7;
+  --splash-bar:#1d1d1f;
+  --ease-spring:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.75L6 6.25L10.5 1.75' stroke='%236e6e73' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#000000;
+  --surface:#1c1c1e;
+  --surface-elevated:rgba(44,44,46,.82);
+  --surface-subtle:#2c2c2e;
+  --glass:rgba(28,28,30,.72);
+  --fill:rgba(118,118,128,.24);
+  --fill-hover:rgba(118,118,128,.34);
+  --fill-strong:rgba(118,118,128,.42);
+  --label:#f5f5f7;
+  --label-secondary:#a1a1a6;
+  --label-tertiary:#8e8e93;
+  --sep:rgba(255,255,255,.10);
+  --sep-strong:rgba(255,255,255,.16);
+  --accent:#0a84ff;
+  --accent-hover:#3196ff;
+  --accent-soft:rgba(10,132,255,.18);
+  --accent-ring:rgba(10,132,255,.38);
+  --accent-text:#5cb0ff;
+  --green:#30d158;
+  --green-dot:#30d158;
+  --green-soft:rgba(48,209,88,.16);
+  --red:#ff6961;
+  --red-soft:rgba(255,69,58,.18);
+  --stage-bg:radial-gradient(110% 90% at 50% 0%,#262629 0%,#121214 100%);
+  --pad-shell:linear-gradient(180deg,#484a52 0%,#232428 100%);
+  --pad-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.6),0 6px 0 #0a0a0c,0 26px 44px -14px rgba(0,0,0,.78),0 6px 14px -4px rgba(0,0,0,.5);
+  --key-top:linear-gradient(180deg,#3a3a3e 0%,#2b2b2f 100%);
+  --key-lip:#19191b;
+  --key-ink:#f5f5f7;
+  --key-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 var(--key-lip),0 8px 14px rgba(0,0,0,.52);
+  --key-shadow-pressed:inset 0 1px 0 rgba(255,255,255,.16),0 1px 0 var(--key-lip),0 3px 6px rgba(0,0,0,.45);
+  --key-active-bg:linear-gradient(180deg,#1a4b84 0%,#123a68 100%);
+  --key-active-lip:#0b2340;
+  --key-active-ink:#e8f3ff;
+  --key-active-ring:#409cff;
+  --card-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 40px -16px rgba(0,0,0,.72);
+  --splash-bg:#000000;
+  --splash-bar:#f5f5f7;
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.75L6 6.25L10.5 1.75' stroke='%23a1a1a6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#000000;
+    --surface:#1c1c1e;
+    --surface-elevated:rgba(44,44,46,.82);
+    --surface-subtle:#2c2c2e;
+    --glass:rgba(28,28,30,.72);
+    --fill:rgba(118,118,128,.24);
+    --fill-hover:rgba(118,118,128,.34);
+    --fill-strong:rgba(118,118,128,.42);
+    --label:#f5f5f7;
+    --label-secondary:#a1a1a6;
+    --label-tertiary:#8e8e93;
+    --sep:rgba(255,255,255,.10);
+    --sep-strong:rgba(255,255,255,.16);
+    --accent:#0a84ff;
+    --accent-hover:#3196ff;
+    --accent-soft:rgba(10,132,255,.18);
+    --accent-ring:rgba(10,132,255,.38);
+    --accent-text:#5cb0ff;
+    --green:#30d158;
+    --green-dot:#30d158;
+    --green-soft:rgba(48,209,88,.16);
+    --red:#ff6961;
+    --red-soft:rgba(255,69,58,.18);
+    --stage-bg:radial-gradient(110% 90% at 50% 0%,#262629 0%,#121214 100%);
+    --pad-shell:linear-gradient(180deg,#484a52 0%,#232428 100%);
+    --pad-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.6),0 6px 0 #0a0a0c,0 26px 44px -14px rgba(0,0,0,.78),0 6px 14px -4px rgba(0,0,0,.5);
+    --key-top:linear-gradient(180deg,#3a3a3e 0%,#2b2b2f 100%);
+    --key-lip:#19191b;
+    --key-ink:#f5f5f7;
+    --key-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 var(--key-lip),0 8px 14px rgba(0,0,0,.52);
+    --key-shadow-pressed:inset 0 1px 0 rgba(255,255,255,.16),0 1px 0 var(--key-lip),0 3px 6px rgba(0,0,0,.45);
+    --key-active-bg:linear-gradient(180deg,#1a4b84 0%,#123a68 100%);
+    --key-active-lip:#0b2340;
+    --key-active-ink:#e8f3ff;
+    --key-active-ring:#409cff;
+    --card-shadow:0 0 0 1px rgba(255,255,255,.07),0 18px 40px -16px rgba(0,0,0,.72);
+    --splash-bg:#000000;
+    --splash-bar:#f5f5f7;
+    --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1.5 1.75L6 6.25L10.5 1.75' stroke='%23a1a1a6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+html.theme-switching,html.theme-switching body,html.theme-switching header,html.theme-switching .sheet,html.theme-switching .stage,html.theme-switching details,html.theme-switching select,html.theme-switching .key,html.theme-switching .mods,html.theme-switching #state,html.theme-switching button{
+  transition:background .28s ease,background-color .28s ease,color .24s ease,border-color .24s ease,box-shadow .28s ease!important;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{
+  margin:0;
+  min-height:100svh;
+  background:var(--bg);
+  color:var(--label);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Apple SD Gothic Neo","Pretendard","Segoe UI","Malgun Gothic",sans-serif;
+  letter-spacing:-.018em;
+  word-break:keep-all;
+  overflow-x:hidden;
+}
+
+/* ===== Apple-style Boot Splash Overlay ===== */
+#boot{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  background:var(--splash-bg);
+  pointer-events:none;
+  opacity:1;
+  overflow:hidden;
+  transition:opacity .58s var(--ease-out),transform .66s var(--ease-out),filter .56s var(--ease-out);
+  will-change:opacity,transform,filter;
+}
+#boot.done{
+  opacity:0;
+  transform:scale(1.055);
+  filter:blur(12px);
+}
+#boot.gone{display:none}
+.boot-glow{
+  position:absolute;
+  width:min(420px,84vw);
+  height:min(420px,84vw);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,113,227,.16) 0%,rgba(0,113,227,.05) 42%,transparent 72%);
+  opacity:0;
+  transform:scale(.68);
+  animation:bootGlow 1.45s var(--ease-out) forwards;
+}
+:root[data-theme="dark"] .boot-glow{
+  background:radial-gradient(circle,rgba(10,132,255,.26) 0%,rgba(10,132,255,.08) 44%,transparent 74%);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .boot-glow{
+    background:radial-gradient(circle,rgba(10,132,255,.26) 0%,rgba(10,132,255,.08) 44%,transparent 74%);
+  }
+}
+.boot-pad{
+  position:relative;
+  display:flex;
+  gap:8px;
+  padding:10px;
+  border-radius:17px;
+  background:var(--pad-shell);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 1px rgba(0,0,0,.45),0 5px 0 rgba(0,0,0,.35),0 22px 36px -12px rgba(0,0,0,.32);
+  opacity:0;
+  transform:translateY(14px) scale(.92);
+  animation:bootPadIn .52s var(--ease-spring) .04s forwards;
+}
+.boot-pad span{
+  position:relative;
+  display:block;
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  background:var(--key-top);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 0 rgba(0,0,0,.28);
+  opacity:0;
+  transform:translateY(10px) scale(.84);
+  overflow:hidden;
+  animation:bootCapIn .38s var(--ease-spring) forwards,bootCapPress .46s var(--ease-spring) forwards;
+}
+.boot-pad span::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(180deg,#3d9cff 0%,var(--accent) 100%);
+  opacity:0;
+  animation:bootCapGlow .46s var(--ease-out) forwards;
+}
+.boot-pad span:nth-child(1){animation-delay:.12s,.56s}
+.boot-pad span:nth-child(2){animation-delay:.20s,.68s}
+.boot-pad span:nth-child(3){animation-delay:.28s,.80s}
+.boot-pad span:nth-child(4){animation-delay:.36s,.92s}
+.boot-pad span:nth-child(1)::after{animation-delay:.56s}
+.boot-pad span:nth-child(2)::after{animation-delay:.68s}
+.boot-pad span:nth-child(3)::after{animation-delay:.80s}
+.boot-pad span:nth-child(4)::after{animation-delay:.92s}
+.boot-copy{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.boot-word{
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:.44em;
+  padding-left:.44em;
+  color:var(--label);
+  opacity:0;
+  transform:translateY(8px);
+  animation:bootWord .64s var(--ease-out) .30s forwards;
+}
+.boot-sub{
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.24em;
+  padding-left:.24em;
+  color:var(--label-tertiary);
+  opacity:0;
+  transform:translateY(6px);
+  animation:bootSub .48s var(--ease-out) .56s forwards;
+}
+.boot-track{
+  width:152px;
+  height:3px;
+  border-radius:999px;
+  background:var(--fill-strong);
+  overflow:hidden;
+  margin-top:6px;
+  opacity:0;
+  animation:bootSub .3s var(--ease-out) .14s forwards;
+}
+.boot-track i{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:999px;
+  background:var(--splash-bar);
+  transform-origin:left center;
+  transform:scaleX(0);
+  animation:bootProgress 1.24s cubic-bezier(.4,0,.2,1) .16s forwards;
+}
+@keyframes bootProgress{
+  from{transform:scaleX(0)}
+  to{transform:scaleX(1)}
+}
+@keyframes bootGlow{
+  0%{opacity:0;transform:scale(.68)}
+  55%{opacity:1;transform:scale(1.04)}
+  100%{opacity:.82;transform:scale(1.12)}
+}
+@keyframes bootPadIn{
+  from{opacity:0;transform:translateY(14px) scale(.92)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes bootCapIn{
+  from{opacity:0;transform:translateY(10px) scale(.84)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes bootCapPress{
+  0%{transform:translateY(0) scale(1);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 0 rgba(0,0,0,.28)}
+  38%{transform:translateY(3px) scale(.95);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 0 0 rgba(0,0,0,.25),0 0 18px rgba(0,113,227,.58)}
+  74%{transform:translateY(-1.5px) scale(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 4px 0 rgba(0,0,0,.26)}
+  100%{transform:translateY(0) scale(1);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 3px 0 rgba(0,0,0,.28)}
+}
+@keyframes bootCapGlow{
+  0%{opacity:0}
+  38%{opacity:1}
+  82%{opacity:.12}
+  100%{opacity:0}
+}
+@keyframes bootWord{
+  from{opacity:0;transform:translateY(8px);letter-spacing:.58em;padding-left:.58em}
+  to{opacity:.96;transform:translateY(0);letter-spacing:.38em;padding-left:.38em}
+}
+@keyframes bootSub{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== Staggered App Entrance ===== */
+.anim-in{
+  opacity:0;
+  transform:translateY(16px) scale(.985);
+  transition:opacity .68s var(--ease-out),transform .76s var(--ease-spring);
+  will-change:opacity,transform;
+}
+header.anim-in{transform:translateY(-10px)}
+body.ready .anim-in{opacity:1;transform:none}
+body.ready .d1{transition-delay:.06s}
+body.ready .d2{transition-delay:.14s}
+body.ready .d3{transition-delay:.22s}
+
+/* ===== Sticky Translucent Top Bar (HIG Navigation Bar) ===== */
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:var(--glass);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--sep);
+}
+.nav-inner{
+  width:min(880px,92%);
+  margin:0 auto;
+  height:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.18em;
+  color:var(--label);
+  user-select:none;
+}
+.logo-bars{
+  display:inline-flex;
+  gap:3px;
+  align-items:center;
+}
+.logo-bars b{
+  display:block;
+  width:6px;
+  height:14px;
+  border-radius:2.5px;
+  background:var(--label);
+  transition:transform .28s var(--ease-spring),background .28s ease;
+}
+.logo:hover .logo-bars b:nth-child(1){transform:translateY(-1.5px);background:var(--accent)}
+.logo:hover .logo-bars b:nth-child(2){transform:translateY(-2px);background:var(--accent);transition-delay:.03s}
+.logo:hover .logo-bars b:nth-child(3){transform:translateY(-1.5px);background:var(--accent);transition-delay:.06s}
+.logo:hover .logo-bars b:nth-child(4){transform:translateY(-1px);background:var(--accent);transition-delay:.09s}
+
+.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* Theme Toggle Button (Apple HIG icon pill) */
+#themeToggle{
+  position:relative;
+  width:32px;
+  height:32px;
+  min-height:32px;
+  padding:0;
+  border-radius:50%;
+  display:inline-grid;
+  place-items:center;
+  background:var(--fill);
+  color:var(--label-secondary);
+  flex-shrink:0;
+}
+#themeToggle:hover:not(:disabled){
+  background:var(--fill-hover);
+  color:var(--label);
+}
+#themeToggle svg{
+  position:absolute;
+  width:15px;
+  height:15px;
+  transition:transform .38s var(--ease-spring),opacity .24s ease;
+}
+#themeToggle .icon-sun{opacity:0;transform:rotate(-60deg) scale(.65)}
+#themeToggle .icon-moon{opacity:1;transform:rotate(0) scale(1)}
+:root[data-theme="dark"] #themeToggle .icon-sun{opacity:1;transform:rotate(0) scale(1)}
+:root[data-theme="dark"] #themeToggle .icon-moon{opacity:0;transform:rotate(60deg) scale(.65)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #themeToggle .icon-sun{opacity:1;transform:rotate(0) scale(1)}
+  :root:not([data-theme="light"]) #themeToggle .icon-moon{opacity:0;transform:rotate(60deg) scale(.65)}
+}
+
+/* Status Pill */
+#state{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  height:30px;
+  padding:0 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--label-secondary);
+  background:var(--fill);
+  transition:background .3s ease,color .3s ease;
+  white-space:nowrap;
+}
+#state::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--label-tertiary);
+  transition:background .3s ease,box-shadow .3s ease;
+}
+#state.online{
+  color:var(--green);
+  background:var(--green-soft);
+}
+#state.online::before{
+  background:var(--green-dot);
+  box-shadow:0 0 0 3px rgba(52,199,89,.22);
+}
+
+/* Main Container */
+main{
+  width:min(880px,92%);
+  margin:0 auto;
+  padding:30px 0 48px;
+}
+
+/* Typography */
+h1,h2,p{margin:0}
+h1{
+  font-size:clamp(28px,4.2vw,36px);
+  font-weight:700;
+  letter-spacing:-.04em;
+  line-height:1.12;
+}
+h2{
+  font-size:17px;
+  font-weight:600;
+  letter-spacing:-.022em;
+}
+.intro{
+  padding:4px 2px 22px;
+  align-items:flex-end;
+}
+.intro p{
+  margin-top:6px;
+  font-size:15px;
+  color:var(--label-secondary);
+  letter-spacing:-.015em;
+}
+
+/* HIG Buttons */
+button,select{
+  font:inherit;
+  color:inherit;
+  letter-spacing:inherit;
+  cursor:pointer;
+}
+button{
+  border:0;
+  border-radius:999px;
+  padding:9px 18px;
+  min-height:36px;
+  font-size:14px;
+  font-weight:600;
+  background:var(--fill);
+  color:var(--label);
+  transition:background .2s ease,color .2s ease,transform .16s var(--ease-spring),box-shadow .2s ease,opacity .2s ease;
+}
+button:hover:not(:disabled){background:var(--fill-hover)}
+button:active:not(:disabled){transform:scale(.965)}
+button:disabled{opacity:.38;cursor:default}
+button.primary{
+  background:var(--accent);
+  color:#ffffff;
+  box-shadow:0 1px 2px rgba(0,0,0,.08);
+}
+button.primary:hover:not(:disabled){
+  background:var(--accent-hover);
+  box-shadow:0 4px 14px -4px rgba(0,113,227,.5);
+}
+header button#connect{
+  min-height:32px;
+  padding:6px 15px;
+  font-size:13px;
+}
+button:focus-visible,select:focus-visible,summary:focus-visible{
+  outline:none;
+  box-shadow:0 0 0 4px var(--accent-ring);
+}
+
+/* Custom HIG Select */
+select{
+  appearance:none;
+  -webkit-appearance:none;
+  width:100%;
+  max-width:100%;
+  height:44px;
+  padding:0 36px 0 14px;
+  border:1px solid var(--sep-strong);
+  border-radius:12px;
+  background:var(--surface) var(--chevron) no-repeat right 13px center / 12px 8px;
+  color:var(--label);
+  font-size:14.5px;
+  font-weight:500;
+  transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease;
+}
+select:hover:not(:disabled){border-color:var(--label-tertiary)}
+select:disabled{opacity:.42;cursor:default}
+#profile{
+  width:auto;
+  min-width:168px;
+  height:36px;
+  border-radius:999px;
+  font-size:13.5px;
+  font-weight:600;
+  padding:0 34px 0 15px;
+  background-color:var(--surface);
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+
+/* Main Grouped Card Sheet */
+.sheet{
+  background:var(--surface);
+  border-radius:26px;
+  border:1px solid var(--sep);
+  box-shadow:var(--card-shadow);
+  padding:22px;
+  overflow:hidden;
+}
+
+/* Hardware Stage */
+.stage{
+  position:relative;
+  background:var(--stage-bg);
+  border-radius:19px;
+  padding:34px 4.5% 24px;
+  border:1px solid var(--sep);
+  overflow:hidden;
+}
+.pad{
+  width:min(560px,100%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  padding:clamp(10px,2.1vw,15px);
+  border-radius:22px;
+  background:var(--pad-shell);
+  box-shadow:var(--pad-shadow);
+}
+.key{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  aspect-ratio:1.06;
+  padding:6px;
+  margin-bottom:4px;
+  border-radius:14px;
+  color:var(--key-ink);
+  background:var(--key-top);
+  box-shadow:var(--key-shadow);
+  line-height:1.14;
+  transition:transform .18s var(--ease-spring),box-shadow .18s var(--ease-spring),background .24s ease,color .24s ease,opacity .52s var(--ease-out);
+  will-change:transform;
+}
+.key:hover:not(:disabled){
+  transform:translateY(-1px);
+  background:var(--key-top);
+}
+.key:active:not(:disabled){
+  transform:translateY(3px) scale(.99);
+  box-shadow:var(--key-shadow-pressed);
+}
+.key[aria-pressed=true]{
+  color:var(--key-active-ink);
+  background:var(--key-active-bg);
+  --key-lip:var(--key-active-lip);
+  box-shadow:inset 0 1.5px 2px rgba(255,255,255,.42),0 0 0 2px var(--key-active-ring),0 4px 0 var(--key-active-lip),0 10px 18px -4px rgba(0,113,227,.38);
+}
+.key[aria-pressed=true]:active:not(:disabled){
+  transform:translateY(3px) scale(.99);
+  box-shadow:inset 0 1.5px 2px rgba(255,255,255,.35),0 0 0 2px var(--key-active-ring),0 1px 0 var(--key-active-lip),0 4px 10px -2px rgba(0,113,227,.32);
+}
+/* Keycap boot pop-in */
+.key.boot-cap{opacity:0;transform:translateY(18px) scale(.91)}
+body.ready .key.boot-cap{opacity:1;transform:translateY(0) scale(1)}
+body.ready .key.boot-cap:nth-child(1){transition-delay:.20s}
+body.ready .key.boot-cap:nth-child(2){transition-delay:.27s}
+body.ready .key.boot-cap:nth-child(3){transition-delay:.34s}
+body.ready .key.boot-cap:nth-child(4){transition-delay:.41s}
+
+.key small{
+  position:absolute;
+  left:12%;
+  top:11%;
+  font-size:10.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+  color:inherit;
+  opacity:.52;
+  letter-spacing:.02em;
+}
+.key strong{
+  font-size:clamp(13px,2.4vw,21px);
+  font-weight:700;
+  letter-spacing:-.025em;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  margin-top:8%;
+}
+.key .long{font-size:clamp(10.5px,1.6vw,14px);font-weight:600}
+.key em{
+  font-style:normal;
+  font-size:clamp(9.5px,1.35vw,11.5px);
+  font-weight:600;
+  opacity:.72;
+  letter-spacing:.01em;
+}
+.key em + strong{margin-top:4%}
+
+.hint{
+  margin:20px auto 0;
+  text-align:center;
+  font-size:12.5px;
+  color:var(--label-secondary);
+}
+
+/* Form Section */
+.form{
+  padding:24px 6px 4px;
+}
+.form-head{
+  margin-bottom:18px;
+}
+#sel{
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:-.028em;
+  font-variant-numeric:tabular-nums;
+}
+#capture{
+  height:34px;
+  min-height:34px;
+  padding:0 15px;
+  font-size:13px;
+  background:var(--accent-soft);
+  color:var(--accent-text);
+}
+#capture:hover:not(:disabled){background:rgba(0,113,227,.17)}
+#capture.listening{
+  background:var(--accent);
+  color:#ffffff;
+  animation:pulseRing 1.5s ease-in-out infinite;
+}
+@keyframes pulseRing{
+  0%,100%{box-shadow:0 0 0 0 var(--accent-ring)}
+  50%{box-shadow:0 0 0 6px transparent}
+}
+
+.fields{
+  display:grid;
+  grid-template-columns:1fr 1.18fr;
+  gap:20px;
+  margin:0 0 12px;
+}
+label{
+  display:block;
+  margin:0 0 7px 2px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--label-secondary);
+  letter-spacing:-.005em;
+}
+
+/* Segmented-style Modifier Control */
+.mods{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  padding:4px;
+  height:44px;
+  border-radius:12px;
+  background:var(--fill);
+}
+.mods button{
+  height:100%;
+  min-height:0;
+  padding:0 4px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:600;
+  background:transparent;
+  color:var(--label-secondary);
+  box-shadow:none;
+}
+.mods button:hover:not(:disabled){
+  background:rgba(255,255,255,.45);
+  color:var(--label);
+}
+:root[data-theme="dark"] .mods button:hover:not(:disabled){background:rgba(255,255,255,.08)}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .mods button:hover:not(:disabled){background:rgba(255,255,255,.08)}
+}
+.mods [aria-pressed=true]{
+  background:var(--surface);
+  color:var(--accent-text);
+  box-shadow:0 1px 3px rgba(0,0,0,.10),0 0 0 .5px var(--sep);
+}
+.mods [aria-pressed=true]:hover:not(:disabled){
+  background:var(--surface);
+  color:var(--accent-text);
+}
+
+#tip{
+  display:block;
+  font-size:12.5px;
+  color:var(--label-tertiary);
+  padding-left:2px;
+  min-height:19px;
+}
+
+/* Inline Status Callout */
+#message{
+  margin:18px 6px 0;
+  padding:12px 15px;
+  border-radius:13px;
+  font-size:13.5px;
+  line-height:1.45;
+  color:var(--accent-text);
+  background:var(--accent-soft);
+  transition:background .25s ease,color .25s ease;
+}
+#message.bad{
+  color:var(--red);
+  background:var(--red-soft);
+}
+
+/* Physical Verification Sheet */
+#verify{
+  margin:16px 6px 0;
+  padding:18px 20px;
+  border-radius:18px;
+  background:var(--surface-subtle);
+  border:1px solid var(--sep-strong);
+  animation:sheetReveal .38s var(--ease-spring);
+}
+@keyframes sheetReveal{
+  from{opacity:0;transform:translateY(8px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+#verify p{
+  margin-top:4px;
+  font-size:13.5px;
+  color:var(--label-secondary);
+}
+#digits{
+  display:flex;
+  gap:10px;
+  margin:14px 0 16px;
+}
+#digits b{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:13px;
+  font-size:17px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  background:var(--surface);
+  color:var(--accent-text);
+  border:1px solid var(--sep-strong);
+  box-shadow:0 1px 3px rgba(0,0,0,.05);
+  transition:transform .28s var(--ease-spring),background .25s ease,color .25s ease,border-color .25s ease;
+}
+#digits .ok{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#ffffff;
+  transform:scale(1.06);
+  box-shadow:0 6px 14px -5px rgba(0,113,227,.55);
+}
+
+/* Card Footer Action Bar */
+footer{
+  margin:20px 6px 0;
+  padding-top:18px;
+  border-top:1px solid var(--sep);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+footer span{
+  font-size:13px;
+  color:var(--label-secondary);
+  max-width:420px;
+}
+footer button{
+  min-height:38px;
+  padding:8px 18px;
+  font-size:14px;
+}
+
+/* Help Accordion (HIG Inset Group) */
+details{
+  margin-top:18px;
+  background:var(--surface);
+  border:1px solid var(--sep);
+  border-radius:20px;
+  box-shadow:var(--card-shadow);
+  overflow:hidden;
+}
+summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 22px;
+  cursor:pointer;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--label);
+  transition:background .2s ease;
+  user-select:none;
+}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--fill)}
+summary::after{
+  content:"";
+  width:12px;
+  height:8px;
+  background:var(--chevron) no-repeat center / contain;
+  transition:transform .28s var(--ease-spring);
+}
+details[open] summary::after{transform:rotate(180deg)}
+.guide-body{
+  padding:2px 22px 20px;
+  border-top:1px solid var(--sep);
+}
+ol{
+  list-style:none;
+  counter-reset:step;
+  margin:14px 0 12px;
+  padding:0;
+  display:grid;
+  gap:10px;
+}
+li{
+  counter-increment:step;
+  position:relative;
+  padding-left:32px;
+  font-size:13.5px;
+  line-height:1.52;
+  color:var(--label-secondary);
+}
+li::before{
+  content:counter(step);
+  position:absolute;
+  left:0;
+  top:1px;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:11.5px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  background:var(--fill);
+  color:var(--label);
+}
+li b{color:var(--label);font-weight:600}
+.guide-body p{
+  font-size:12.5px;
+  color:var(--label-tertiary);
+}
+
+[hidden]{display:none!important}
+
+/* Responsive */
+@media (max-width:660px){
+  .nav-inner{height:54px}
+  .logo{font-size:14px;letter-spacing:.14em}
+  .logo-bars{display:none}
+  #state{font-size:12px;padding:0 10px;height:28px}
+  main{padding:20px 0 36px}
+  .intro{padding:2px 2px 16px;align-items:flex-start}
+  #profile{width:100%;height:40px}
+  .sheet{padding:14px;border-radius:22px}
+  .stage{padding:22px 3% 16px;border-radius:15px}
+  .pad{gap:6px;padding:9px;border-radius:16px}
+  .key{border-radius:10px;aspect-ratio:.92}
+  .key small{font-size:9px}
+  .form{padding:18px 2px 2px}
+  .fields{grid-template-columns:1fr;gap:14px}
+  .mods{height:44px}
+  #message,#verify,footer{margin-left:2px;margin-right:2px}
+  footer .buttons{width:100%}
+  footer button{flex:1}
+  summary,.guide-body{padding-left:16px;padding-right:16px}
+}
+
+/* Note: Always play the requested boot animation regardless of Windows MinAnimate=0 */
+</style>
+</head>
+<body>
+<div id="boot" aria-hidden="true">
+  <div class="boot-glow"></div>
+  <div class="boot-pad"><span></span><span></span><span></span><span></span></div>
+  <div class="boot-copy">
+    <div class="boot-word">FOUR</div>
+    <div class="boot-sub">KEY CONFIGURATOR</div>
+  </div>
+  <div class="boot-track"><i></i></div>
+</div>
+
+<header class="anim-in">
+  <div class="nav-inner">
+    <div class="logo"><span class="logo-bars" aria-hidden="true"><b></b><b></b><b></b><b></b></span>FOUR</div>
+    <div class="buttons">
+      <button id="themeToggle" type="button" aria-label="다크 모드 전환" title="라이트 / 다크 모드 전환">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <span id="state">연결 안 됨</span>
+      <button class="primary" id="connect">블루투스 연결</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="row intro anim-in d1">
+    <div>
+      <h1>키 설정</h1>
+      <p>바꿀 키를 선택하고 원하는 동작을 지정하세요.</p>
+    </div>
+    <select aria-label="키 배치 프리셋" id="profile">
+      <option value="">프리셋 선택</option>
+      <option value="base">기본 배치</option>
+      <option value="edit">편집 · Windows</option>
+      <option value="mac">편집 · Mac</option>
+      <option value="sound">음악 감상</option>
+      <option value="slide">프레젠테이션</option>
+    </select>
+  </div>
+
+  <section class="sheet anim-in d2">
+    <div class="stage">
+      <div class="pad" id="pad" role="group" aria-label="왼쪽부터 키 1~4"></div>
+      <div class="hint">USB 포트가 왼쪽에 있을 때의 순서입니다.</div>
+    </div>
+
+    <div class="form">
+      <div class="row form-head">
+        <h2 id="sel">키 1</h2>
+        <button id="capture">키보드로 입력</button>
+      </div>
+      <div class="fields">
+        <div>
+          <label for="usage">키 또는 미디어 동작</label>
+          <select id="usage"></select>
+        </div>
+        <div>
+          <label>함께 누를 키</label>
+          <div class="mods" id="mods" role="group" aria-label="단축키 조합"></div>
+        </div>
+      </div>
+      <small id="tip"></small>
+    </div>
+
+    <div id="message" role="status" aria-live="polite"></div>
+
+    <div id="verify" hidden>
+      <h2>매크로패드에서 저장 확인</h2>
+      <p>30초 안에 아래 번호 순서대로 한 번씩 눌렀다 떼세요. 맨 왼쪽이 1번입니다.</p>
+      <div id="digits"></div>
+      <button id="cancel">저장 취소</button>
+    </div>
+
+    <footer>
+      <span id="change"></span>
+      <div class="buttons">
+        <button id="revert">되돌리기</button>
+        <button class="primary" id="save">기기에 저장</button>
+      </div>
+    </footer>
+  </section>
+
+  <details open class="anim-in d3">
+    <summary>처음 연결하는 방법</summary>
+    <div class="guide-body">
+      <ol>
+        <li>설정 기능이 포함된 FOUR 펌웨어를 처음 한 번 설치하세요.</li>
+        <li>맨 왼쪽과 오른쪽 키를 함께 누른 채 전원을 켜고 1초 후 떼세요. 3분간 설정 모드가 열립니다.</li>
+        <li>PC의 Chrome 또는 Edge에서 <b>블루투스 연결</b>을 누르고 <b>FOUR Setup</b>을 선택하세요.</li>
+        <li>기기에 저장한 뒤에는 자동으로 재시작합니다. 평소에는 운영체제에서 <b>ESP32_4Key_Pad</b>에 연결하세요.</li>
+      </ol>
+      <p>계속 쓰려면 일반 모드로 전원을 다시 켜세요. 브라우저 연결을 끊어도 저장한 키는 기기에 남습니다.</p>
+    </div>
+  </details>
+</main>
+
+<script>
+'use strict';
+const service='3bfad500-b80c-442a-a751-a5d26c663420',characteristic='3bfad501-b80c-442a-a751-a5d26c663420';
+const $=id=>document.getElementById(id),pins=[13,12,14,27],names=new Map(),codes=new Map();
+const presets={base:[76,0,44,0,79,0,80,0],edit:[29,1,27,1,6,1,25,1],mac:[29,8,27,8,6,8,25,8],sound:[194,0,192,0,197,0,196,0],slide:[62,0,41,0,80,0,79,0]};
+const mods=['Ctrl','Shift','Alt','Win / ⌘'],short=['Ctrl','⇧','Alt','⌘'];
+const group=(title,start,list)=>{const g=document.createElement('optgroup');g.label=title;$('usage').append(g);
+list.forEach((item,i)=>{let [name,code]=item.split('|'),id=start+i;names.set(id,name);if(code)codes.set(code,id);g.append(new Option(name,String(id)))})};
+group('동작 없음',0,['사용 안 함']);
+group('기본 키',40,['Enter|Enter','Esc|Escape','Backspace|Backspace','Tab|Tab','Space|Space']);
+group('이동 및 편집',73,['Insert|Insert','Home|Home','Page Up|PageUp','Delete|Delete','End|End','Page Down|PageDown','→|ArrowRight','←|ArrowLeft','↓|ArrowDown','↑|ArrowUp']);
+group('미디어',192,['재생 / 일시정지','다음 트랙','이전 트랙','음소거','볼륨 +','볼륨 −','정지']);
+group('알파벳',4,Array.from('ABCDEFGHIJKLMNOPQRSTUVWXYZ',s=>s+'|Key'+s));
+group('숫자',30,Array.from('1234567890',s=>s+'|Digit'+s));
+group('기능 키',58,Array.from({length:12},(_,i)=>'F'+(i+1)+'|F'+(i+1)));
+group('기능 키 확장',104,Array.from({length:12},(_,i)=>'F'+(i+13)+'|F'+(i+13)));
+group('기호 및 잠금',45,['−|Minus','=|Equal','[|BracketLeft',']|BracketRight','역슬래시|Backslash','ISO #','세미콜론|Semicolon','따옴표|Quote','백틱|Backquote',',|Comma','.|Period','/|Slash','Caps Lock|CapsLock']);
+group('시스템',70,['Print Screen|PrintScreen','Scroll Lock|ScrollLock','Pause|Pause']);
+group('숫자 패드',83,['Num Lock|NumLock','Num /|NumpadDivide','Num ×|NumpadMultiply','Num −|NumpadSubtract','Num +|NumpadAdd','Num Enter|NumpadEnter',...Array.from('1234567890',s=>'Num '+s+'|Numpad'+s),'Num .|NumpadDecimal','ISO 추가 키|IntlBackslash','메뉴|ContextMenu']);
+group('언어 · OS에 따라 다름',144,['한/영|Lang1','한자|Lang2']);
+const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+let map=presets.base.slice(),original=map.slice(),active=0,device=null,ch=null,busy=false,pending=false,capturing=false,finished=false,epoch=0,timer,reading=null;
+const buttons=[],modsUI=[];
+function message(t,bad=false){$('message').textContent=t;$('message').className=bad?'bad':''}
+function bindButton(root,arr,fn){const b=document.createElement('button');b.onclick=fn;arr.push(b);$(root).append(b);return b}
+for(let i=0;i<4;i++){
+ const b=bindButton('pad',buttons,()=>{active=i;capturing=false;paint()});b.className='key boot-cap';
+ bindButton('mods',modsUI,()=>{map[active*2+1]^=1<<i;touch()}).textContent=mods[i];
+}
+function label(u,m){if(!u)return m?'조합 키만':'사용 안 함';return names.get(u)}
+function paint(){
+ const locked=busy||pending, online=!!ch,changed=!same(map,original);
+ $('state').textContent=online?'FOUR Setup 연결됨':finished?'저장 완료':'연결 안 됨';
+ $('state').className=online?'online':'';
+ $('connect').textContent=online?'연결 해제':busy?'연결 중…':'블루투스 연결';
+ $('connect').disabled=locked;
+ buttons.forEach((b,i)=>{
+  const u=map[2*i],m=map[2*i+1],name=label(u,m),combo=short.filter((s,k)=>m&(1<<k)).join(' ');
+  b.replaceChildren();let n=document.createElement('small');n.textContent='0'+(i+1);b.append(n);
+  if(combo){let e=document.createElement('em');e.textContent=combo;b.append(e)}
+  let t=document.createElement('strong');t.textContent=name;t.className=name.length>6?'long':'';b.append(t);
+  b.disabled=locked;b.setAttribute('aria-label','키 '+(i+1)+' '+combo+' '+name);b.setAttribute('aria-pressed',String(active===i));
+ });
+ const key=map[2*active],mask=map[2*active+1];
+ $('sel').textContent='키 '+(active+1)+'  ·  GPIO '+pins[active];$('usage').value=String(key);
+ $('capture').textContent=capturing?'입력 대기 중 · 취소':'키보드로 입력';
+ $('capture').classList.toggle('listening',capturing);
+ $('usage').disabled=$('profile').disabled=$('capture').disabled=locked;
+ modsUI.forEach((b,i)=>{b.setAttribute('aria-pressed',String(!!(mask&(1<<i))));b.disabled=locked||key>=192});
+ $('tip').textContent=capturing?'원하는 조합을 누르세요. 브라우저가 가로채는 키는 목록에서 선택하세요.':key>=192?'미디어 동작은 조합 키 없이 사용합니다.':key===0?'조합 키도 모두 해제하면 해당 버튼이 꺼집니다.':'Win은 Mac에서 Command, Alt는 Option으로 작동합니다.';
+ $('save').disabled=locked||!online||!changed;$('revert').disabled=locked||!changed;
+ $('verify').hidden=!pending;
+ $('change').textContent=pending?'물리 키 입력 대기 중':changed?'저장하지 않은 변경 사항이 있습니다.':online?'기기의 현재 설정입니다.':finished?'기기에 저장했습니다.':'연결 전에 배치를 미리 만들어 볼 수 있습니다.';
+}
+function touch(){capturing=false;finished=false;$('profile').value='';message(ch?'변경 내용을 확인하고 기기에 저장하세요.':'미리보기입니다. 연결하면 이 배치를 유지할지 선택할 수 있습니다.');paint()}
+$('usage').onchange=()=>{let v=Number($('usage').value);map[2*active]=v;if(!v||v>=192)map[2*active+1]=0;touch()};
+$('profile').onchange=()=>{const p=presets[$('profile').value];if(p){map=p.slice();touch()}};
+$('revert').onclick=()=>{map=original.slice();touch();message(ch?'기기의 현재 설정을 불러왔습니다.':'이전 배치로 되돌렸습니다.')};
+$('capture').onclick=()=>{capturing=!capturing;paint()};
+window.addEventListener('keydown',e=>{
+ if(!capturing||busy||pending)return;
+ e.preventDefault();if(e.repeat||['Control','Shift','Alt','Meta'].includes(e.key))return;
+ const u=codes.get(e.code);if(u===undefined){message('이 키는 목록에서 직접 선택하세요.',true);return}
+ map[2*active]=u;map[2*active+1]=+e.ctrlKey+2*e.shiftKey+4*e.altKey+8*e.metaKey;touch()
+});
+window.addEventListener('blur',()=>{capturing=false;paint()});
+function parse(v){
+ if(v.byteLength!==20||v.getUint8(0)!==1)throw Error('펌웨어 버전이 맞지 않습니다.');
+ const a=Array.from({length:20},(_,i)=>v.getUint8(i));
+ for(let i=1;i<9;i+=2)if(!names.has(a[i])||a[i+1]>15||(a[i]>=192&&a[i+1]))throw Error('지원하지 않는 키 설정입니다.');
+ return {keys:a.slice(1,9),status:a[9],code:a[10],count:a[11],stage:a.slice(12)};
+}
+function resetLink(){
+ ++epoch;clearTimeout(timer);
+ const d=device;reading=null;device=null;ch=null;pending=false;busy=false;capturing=false;
+ if(d){d.removeEventListener('gattserverdisconnected',lost);if(d.gatt.connected)d.gatt.disconnect()}
+ paint()
+}
+function lost(){const waiting=pending;resetLink();message(waiting?'연결이 끊겨 저장 여부를 확인하지 못했습니다. 다시 연결해 확인하세요.':'연결이 종료되었습니다. 설정 모드에서 다시 연결할 수 있습니다.',waiting)}
+function fail(e){resetLink();message(e.name==='NotFoundError'?'기기 선택을 취소했거나 FOUR Setup을 찾지 못했습니다. 양 끝 키를 누른 채 전원을 다시 켜세요.':'연결 또는 읽기 실패 · '+e.message+'  설정 모드에서 다시 연결하세요.',true)}
+$('connect').onclick=async()=>{
+ if(ch){resetLink();message('연결을 해제했습니다. 일반 모드로 쓰려면 전원을 다시 켜세요.');return}
+ if(!window.isSecureContext||!navigator.bluetooth){message('Web Bluetooth를 쓸 수 없습니다. PC Chrome 또는 Edge에서 HTTPS나 localhost로 여세요.',true);return}
+ const token=++epoch;busy=true;capturing=finished=false;paint();
+ try{
+  device=await navigator.bluetooth.requestDevice({filters:[{services:[service]}]});
+  device.addEventListener('gattserverdisconnected',lost);
+  const conn=await device.gatt.connect(),svc=await conn.getPrimaryService(service),c=await svc.getCharacteristic(characteristic);
+  const data=parse(await c.readValue());if(token!==epoch)return;
+  if(data.status===1||data.status===2)throw Error('기기의 이전 저장 절차가 진행 중입니다.');
+  const keep=!same(map,original)&&!same(map,data.keys)&&confirm('미리 만든 배치를 유지할까요? 취소하면 기기에 저장된 배치를 불러옵니다.');
+  original=data.keys; if(!keep)map=original.slice();ch=c;busy=false;paint();message(keep?'미리 만든 배치를 유지했습니다. 되돌리기를 누르면 기기 배치를 불러옵니다.':'연결했습니다. 바꿀 키를 선택하세요.');
+ }catch(e){if(token===epoch)fail(e)}
+};
+async function poll(token){
+ if(token!==epoch)return;
+ try{
+  reading=ch.readValue();
+  const result=await reading;
+  if(token!==epoch)return;
+  reading=null;
+  const s=parse(result);
+  if(s.status===2&&same(s.keys,map)){
+   original=s.keys;finished=true;resetLink();message('저장 완료 · 잠시 후 키보드로 재시작합니다. ESP32_4Key_Pad에 연결하세요.');return
+  }
+  if(s.status!==1||!same(s.stage,map)){
+   pending=false;busy=false;paint();
+   if(s.status===1)throw Error('저장 대상이 일치하지 않습니다.');
+   message(({0:'저장을 취소했습니다.',3:'기기 메모리 기록에 실패했습니다.',4:'키 순서가 달라 저장하지 않았습니다. 다시 시도하세요.',5:'확인 시간이 지났습니다. 다시 저장하세요.',6:'기기가 설정값을 거부했습니다.'})[s.status]||'저장값을 검증할 수 없습니다. 다시 연결하세요.',s.status!==0);return
+  }
+  $('digits').replaceChildren();
+  for(let i=0;i<4;i++){let b=document.createElement('b');b.textContent=String(1+((s.code>>(i*2))&3));if(i<s.count)b.className='ok';$('digits').append(b)}
+  busy=false;pending=true;paint();message('한 번에 한 키씩 눌러 주세요. 화면에서 키를 클릭하면 확인되지 않습니다.');
+  timer=setTimeout(()=>poll(token),340)
+ }catch(e){if(token===epoch)fail(e)}
+}
+async function send(cancel){
+ if(!ch||busy)return;
+ const token=++epoch;clearTimeout(timer);busy=true;capturing=false;paint();
+ try{
+  // A cancel can be clicked while the previous confirmation read is in flight.
+  if(reading){await reading;if(token!==epoch)return;reading=null}
+  await ch.writeValueWithResponse(new Uint8Array(cancel?[0]:[1,...map]));await poll(token)}
+ catch(e){if(token===epoch)fail(e)}
+}
+$('save').onclick=()=>send(false);$('cancel').onclick=()=>send(true);
+window.addEventListener('pagehide',resetLink);
+paint();
+message(window.isSecureContext&&navigator.bluetooth?'양 끝 키를 누른 채 전원을 켜고, 1초 후 떼세요. 연결 목록에서 FOUR Setup을 선택하세요.':'미리보기 모드 · 기기 연결은 Web Bluetooth가 지원되는 Chrome 또는 Edge에서 열어 주세요.');
+
+/* ===== Manual Light / Dark Theme Toggle ===== */
+(function initTheme(){
+ const root=document.documentElement,btn=$('themeToggle'),meta=$('themeColor');
+ const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+ const effectiveDark=()=>root.dataset.theme?root.dataset.theme==='dark':!!(mq&&mq.matches);
+ function syncUI(){
+  const dark=effectiveDark();
+  if(meta)meta.content=dark?'#000000':'#f5f5f7';
+  if(btn){
+   btn.setAttribute('aria-pressed',String(dark));
+   btn.setAttribute('aria-label',dark?'라이트 모드로 전환':'다크 모드로 전환');
+   btn.title=dark?'라이트 모드로 전환':'다크 모드로 전환';
+  }
+ }
+ if(btn){
+  let swTimer;
+  btn.onclick=()=>{
+   const next=effectiveDark()?'light':'dark';
+   root.classList.add('theme-switching');
+   root.dataset.theme=next;
+   try{localStorage.setItem('four-theme',next)}catch(e){}
+   syncUI();
+   clearTimeout(swTimer);
+   swTimer=setTimeout(()=>root.classList.remove('theme-switching'),320);
+  };
+ }
+ if(mq&&mq.addEventListener)mq.addEventListener('change',syncUI);
+ syncUI();
+})();
+
+/* ===== Smooth Boot Sequence ===== */
+(function runBoot(){
+ const boot=$('boot');
+ let t2;
+ const t1=setTimeout(()=>{
+  document.body.classList.add('ready');
+  if(boot)boot.classList.add('done');
+  t2=setTimeout(()=>{
+   if(boot)boot.classList.add('gone');
+   buttons.forEach(b=>b.classList.remove('boot-cap'));
+  },660);
+ },1460);
+ window.addEventListener('pagehide',()=>{
+  clearTimeout(t1);clearTimeout(t2);
+  document.body.classList.add('ready');
+  if(boot)boot.classList.add('gone');
+  buttons.forEach(b=>b.classList.remove('boot-cap'));
+ },{once:true});
+})();
+</script>
+</body>
+</html>
