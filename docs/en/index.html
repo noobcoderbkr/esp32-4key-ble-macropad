@@ -451,6 +451,20 @@ header{
 }
 .guide-note b{font-weight:700}
 
+.diag-btn{
+  margin-top:10px;
+  padding:0;
+  min-height:0;
+  background:none;
+  border-radius:0;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--accent-text);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.diag-btn:hover:not(:disabled){background:none;opacity:.78}
+
 /* Status Pill */
 #state{
   display:inline-flex;
@@ -1068,6 +1082,7 @@ li b{color:var(--label);font-weight:600}
       </ol>
       <div class="guide-note"><b>Important:</b> Do <b>not</b> pair <b>FOUR Setup</b> in Windows or macOS Bluetooth settings first. If it is already paired or connected there, remove <b>FOUR Setup</b> from OS settings and connect only via <b>Connect Bluetooth</b> on this page. (Leave <b>ESP32_4Key_Pad</b> paired for everyday typing.)</div>
       <p>Power-cycle normally to return to keyboard mode. Your saved layout stays on the device even after disconnecting.</p>
+      <button type="button" class="diag-btn" id="scanAll">FOUR Setup not listed? Scan all Bluetooth devices</button>
     </div>
   </details>
 </main>
@@ -1166,12 +1181,15 @@ function fail(e){
   message('Connection or read failed · '+(msg||name||'Unknown error')+' — Restart the pad in Setup Mode and try again.',true);
  }
 }
-$('connect').onclick=async()=>{
+async function connectBLE(showAll=false){
  if(ch){resetLink();message('Disconnected. Power-cycle normally to return to keyboard mode.');return}
  if(!window.isSecureContext||!navigator.bluetooth){message('Web Bluetooth is unavailable. Open this page over HTTPS or localhost in desktop Chrome or Edge (not file://).',true);return}
  const token=++epoch;busy=true;capturing=finished=false;paint();
  try{
-  device=await navigator.bluetooth.requestDevice({filters:[{services:[service]},{namePrefix:'FOUR Setup'}],optionalServices:[service]});
+  const opts=showAll
+   ? {acceptAllDevices:true,optionalServices:[service]}
+   : {filters:[{services:[service]},{namePrefix:'FOUR'}],optionalServices:[service]};
+  device=await navigator.bluetooth.requestDevice(opts);
   device.addEventListener('gattserverdisconnected',lost);
   const conn=await device.gatt.connect(),svc=await conn.getPrimaryService(service),c=await svc.getCharacteristic(characteristic);
   const data=parse(await c.readValue());if(token!==epoch)return;
@@ -1179,7 +1197,9 @@ $('connect').onclick=async()=>{
   const keep=!same(map,original)&&!same(map,data.keys)&&confirm('Keep your draft layout? Click Cancel to load the layout currently stored on the device.');
   original=data.keys; if(!keep)map=original.slice();ch=c;busy=false;paint();message(keep?'Kept your draft layout. Click Revert to load the device layout.':'Connected. Select a key to edit.');
  }catch(e){if(token===epoch)fail(e)}
-};
+}
+$('connect').onclick=()=>connectBLE(false);
+if($('scanAll'))$('scanAll').onclick=()=>connectBLE(true);
 async function poll(token){
  if(token!==epoch)return;
  try{

@@ -75,6 +75,7 @@ inline uint8_t nextKey(const Snapshot &s) {
 
 // ===== Device State & BLE Config Service =====
 constexpr int pins[] = {13,12,14,27};
+constexpr int statusLed = 2; // DOIT ESP32 DevKit V1 onboard blue LED
 constexpr char serviceId[] = "3bfad500-b80c-442a-a751-a5d26c663420";
 constexpr char configId[]  = "3bfad501-b80c-442a-a751-a5d26c663420";
 constexpr uint32_t confirmMs=30000, modeMs=180000;
@@ -206,6 +207,8 @@ uint8_t descriptor[]={
 
 void begin(){
     Serial.begin(115200);
+    pinMode(statusLed, OUTPUT);
+    digitalWrite(statusLed, LOW);
     for(int pin:pins) pinMode(pin,INPUT_PULLUP);
     delay(40);
     const uint8_t initPins=readPins();
@@ -227,8 +230,15 @@ void begin(){
         configuring=(millis()-lastMatch<=60);
     }
     Serial.printf("FOUR mode selected: %s\n", configuring?"SETUP (FOUR Setup)":"HID (ESP32_4Key_Pad)");
-    // Ignore boot keys until all buttons are released.
-    while(readPins()) delay(10);
+    // Ignore boot keys until released (capped at 10 s so a stuck switch never hangs BLE startup).
+    uint32_t waitStart=millis();
+    while(readPins()){
+        if(millis()-waitStart>10000){
+            Serial.printf("WARNING: key still held LOW after 10s, pins=0x%X (check switch/wiring)\n", readPins());
+            break;
+        }
+        delay(10);
+    }
     storage=prefs.begin("four",false);
     Mapping stored={};
     if(storage && prefs.getBytesLength("map")==sizeof stored &&
@@ -254,13 +264,17 @@ void begin(){
         auto *ch=service->createCharacteristic(configId,NIMBLE_PROPERTY::READ|NIMBLE_PROPERTY::WRITE,20);
         ch->setCallbacks(new ConfigEvents());
         service->start();
+        // Primary ADV packet (27/31 B): flags + full 128-bit UUID + short name "FOUR"
+        // Scan response (12/31 B): full name "FOUR Setup"
         NimBLEAdvertisementData data,scanData;
-        data.setFlags(0x06); data.setCompleteServices(NimBLEUUID(serviceId));
+        data.setFlags(0x06);
+        data.setCompleteServices(NimBLEUUID(serviceId));
+        data.setShortName("FOUR");
         scanData.setName("FOUR Setup");
         adv->setAdvertisementData(data);
         adv->setScanResponseData(scanData);
         adv->setScanResponse(true);
-        Serial.printf("FOUR Setup advertising: service=%s\n", serviceId);
+        Serial.printf("FOUR Setup advertising: service=%s (blue LED blinking)\n", serviceId);
         Serial.println("Tip: Do NOT pair FOUR Setup in OS Bluetooth settings. Connect from Chrome/Edge web page.");
     }else{
         NimBLEDevice::setSecurityAuth(true,false,true);
@@ -278,6 +292,7 @@ void begin(){
         hid->startServices();
         adv->setAppearance(0x03c1); adv->addServiceUUID(hid->hidService()->getUUID());
         adv->setScanResponse(true);
+        digitalWrite(statusLed, HIGH); delay(120); digitalWrite(statusLed, LOW);
         Serial.println("FOUR HID");
     }
     adv->start(); modeStarted=millis();
@@ -286,7 +301,11 @@ void begin(){
 void tick(){
     uint32_t now=millis();
     uint8_t pressed=scan(now);
-    if(configuring) {configure(now,pressed); delay(2); return;}
+    if(configuring) {
+        // Fast blink on onboard blue LED (GPIO2) indicates FOUR Setup mode is active.
+        digitalWrite(statusLed, ((now / 150) & 1) ? HIGH : LOW);
+        configure(now,pressed); delay(2); return;
+    }
     static uint32_t seen=0,connectedAt=0;
     static Reports prev={};
     static bool keyReady=false,mediaReady=false;
